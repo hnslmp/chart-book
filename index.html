@@ -327,6 +327,7 @@
 
 <script>
 // choruses that come back a tone up are the same numbers, so they are written once
+// and marked `same`: the numbers view shows one copy, the key view shows each in its own key
 const SETIA_CHORUS = [
   "1            5         6m 5",
   "Allah yang setia dan benar",
@@ -406,15 +407,6 @@ const SONGS = [
         "5     1    5   1",
         "Lahir Raja Mulia",
       ]},
-      { name: "Bait 2", note: "chords as Bait 1", lines: [
-        "Yang Di Sorga Disembah",
-        "Kristus, Raja Yang Baka",
-        "Lahir Dalam Dunia Dan Maria BundaNya",
-        "Dalam Daging Dikenal",
-        "Firman Allah Yang Kekal",
-        "Dalam Anak Yang Kecil Nyatalah Imanuel!",
-        "Gita Sorga Bergema, “Lahir Raja Mulia!”",
-      ]},
     ],
     map: ["Bait 1", "Bait 2", "Bait 1"]
   },
@@ -422,23 +414,6 @@ const SONGS = [
     title: "Unity",
     artist: "GMS Live", key: "C",
     sections: [
-      { name: "Intro 1A", note: "riff numbers are scale degrees, not chords", lines: [
-        "1       1¹¹    4/1     4m",
-        "|.. 34 55|....|.. 34 54|.3 .2 .1 .|",
-        "1       1¹¹    4/1",
-        "|.. 34 55|....|.. 34 51|.2 15# 15# 54 |",
-        "                                unison",
-      ]},
-      { name: "Intro 1B", note: "→ break", lines: [
-        " 1     5m⁷          4maj⁷",
-        "|..34 16#|.6 .5 .4 .3|",
-        "           ♭7¹³♭⁵",
-        "|.21 . 12 15|.4.1.2.|",
-        "1       5m⁷           4maj⁷",
-        "|3 . 34 16#|.6 .5 .4 .3|.21 . 12 15|",
-        "♭7¹³♭⁵",
-        "|.5 55 . . |    break",
-      ]},
       { name: "Verse", lines: [
         "1maj⁷       1¹¹",
         "How good it is",
@@ -466,33 +441,7 @@ const SONGS = [
         "Oh God... our God...",
       ]},
       { name: "Chorus", lines: UNITY_CHORUS },
-      { name: "Intro 2A", note: "→ break", lines: [
-        "1       5m⁷          4maj⁷",
-        "|3 . 34 16#|.6 .5 .4 .3|",
-        "           ♭7¹³♭⁵",
-        "|.21 . 12 15|.5 55 . .|",
-        "                 break",
-      ]},
-      { name: "Interlude", note: "gtr & synth — repeated chords are held", lines: [
-        "1maj⁷  •  1maj⁷  1maj⁷  •  5m⁷",
-        "•  •  5m⁷  5m⁷  •  4maj⁷",
-        "•  •  4maj⁷  4maj⁷  •  ♭7¹³♭⁵",
-        "•  ♭7¹³♭⁵  •  ♭7¹³♭⁵  •",
-        "1maj⁷  •  1maj⁷  1maj⁷  •  5m⁷",
-        "•  •  5m⁷  5m⁷  •  4maj⁷",
-        "         ♭7¹³♭⁵",
-        "| . . . .5 |.5 55 56# 71|",
-        "                  unison",
-      ]},
-      { name: "Chorus", note: "drum solo — into the lift", lines: [
-        "Lord, we adore You",
-        "Lord, we adore You",
-        "          5m⁷     1¹¹ ♯4⁹♭⁵ 4maj⁷ 5¹¹",
-        "Lord, we exalt Your holy name",
-        "5¹¹ ♭6¹¹ 6¹¹",
-        "Whoa...   (up a tone)",
-      ]},
-      { name: "Chorus", note: "up a tone", shift: 2, lines: UNITY_CHORUS },
+      { name: "Chorus", note: "up a tone", shift: 2, same: true, lines: UNITY_CHORUS },
     ],
     map: ["Intro 1A", "Intro 1B", "Verse", "Pre-Chorus", "Chorus", "Intro 2A", "Verse", "Pre-Chorus", "Chorus", "Interlude", "Chorus (drums)", "Chorus ↑ tone"]
   },
@@ -527,7 +476,7 @@ const SONGS = [
         "4            5",
         "Hidupku milikMu.",
       ]},
-      { name: "Chorus", note: "key change — first half", lines: [
+      { name: "Chorus", note: "key change — first half", same: true, lines: [
         "1            5         6m 5",
         "Allah yang setia dan benar",
         "    4                1",
@@ -535,20 +484,20 @@ const SONGS = [
         "    2m           5",
         "Kau s'lalu bersamaku",
       ]},
-      { name: "…up a tone", shift: 2, lines: [
+      { name: "…up a tone", shift: 2, same: true, lines: [
         "1            5        6m",
         "Yesus Kau sumber kekuatan",
         "  4           5           1",
         "Kuhidup untuk menyenangkanMu.",
       ]},
-      { name: "Chorus", note: "up a tone", shift: 2, lines: SETIA_CHORUS },
+      { name: "Chorus", note: "up a tone", shift: 2, same: true, lines: SETIA_CHORUS },
       { name: "Outro", shift: 2, lines: [
         "| 1  3m  6m  5 |",
         "| 4  1  2m  5 |",
         "| 1  •  •  • |",
       ]},
     ],
-    map: ["Intro ×2", "Verse", "Chorus", "Verse", "Chorus", "Bridge", "Chorus (key change)", "Chorus ↑ tone", "Outro"]
+    map: ["Intro ×2", "Verse", "Chorus", "Verse", "Chorus", "Bridge", "Chorus (lifts a tone at “Yesus Kau sumber…”)", "Chorus ↑ tone", "Outro"]
   },
   {
     title: "Tetap Kau Tuhan",
@@ -579,7 +528,7 @@ const SONGS = [
         "Mengangkatku jadi milikMu.",
       ]},
       { name: "Chorus", lines: TETAP_CHORUS },
-      { name: "Chorus", note: "last time, up a tone — not in the source chart", shift: 2, lines: TETAP_CHORUS },
+      { name: "Chorus", note: "last time, up a tone — not in the source chart", shift: 2, same: true, lines: TETAP_CHORUS },
     ],
     map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Chorus ↑ tone"]
   },
@@ -643,38 +592,36 @@ const SONGS = [
       { name: "Instrumental", shift: 2, lines: [
         "| 2m⁷  1/3  5  • |",
       ]},
-      { name: "Chorus", note: "overtone — up a tone", shift: 2, lines: [
+      { name: "Chorus", note: "overtone — up a tone", shift: 2, same: true, lines: [
         "  1  5           6m  3m",
         "Besar... Kasih Karunia",
         "            4          1",
         "Yang Engkau tunjukkan, Yesus",
         "         2m         5",
         "Sungguh ‘ku bersyukur",
+      ]},
+      { name: "Coda", note: "last chorus, from “Tinggi…” — up a tone", shift: 2, lines: [
         "    1  5        6m      1",
         "Tinggi... melebihi langit",
-        "           4      1",
+        "||:        4      1",
         "Kau angkat diriku dekat",
-        "      2m       5       6m 1",
-        "Ke tahta kasih karunia-Mu",
-        "           4      1",
-        "Kau angkat diriku dekat",
-        "      2m       3       6m 1",
-        "Ke tahta kasih karunia-Mu",
-        "           4      1",
-        "Kau angkat diriku dekat",
-        "      2m       5       1",
-        "Ke tahta kasih karunia-Mu.",
+        "      2m       [x]",
+        "Ke tahta kasih karunia-Mu  :||  3x",
+        "",
+        "[x]  1st: 5  6m 1",
+        "     2nd: 3  6m 1",
+        "     3rd: 5  1  (end)",
       ]},
     ],
-    map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Bridge ↑ tone", "Instrumental", "Chorus (overtone)"]
+    map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Bridge ↑ tone", "Instrumental", "Chorus ↑ tone (overtone)", "Coda"]
   },
 ];
 
 // degree, optional accidental, optional quality, optional bass.
 // sevenths are superscript so 1⁷ never reads as "17".
 const CHORD = /^([b♭#♯]?)([1-7])(maj⁷|maj⁹|m¹¹|m⁷|m⁹|m⁶|sus4|sus2|add9|add2|aug|dim|¹³♭⁵|⁹♭⁵|⁷♭⁵|¹¹|¹³|⁷|⁹|⁶|m)?(?:\/([b♭#♯]?)([1-7]))?$/;
-// bars, beat dots, dashes and repeat marks sit on chord lines but aren't chords
-const MARKER = /^(\||•|-|×\d+(–\d+)?)$/;
+// bars, beat dots, dashes, repeat signs and ending labels sit on chord lines but aren't chords
+const MARKER = /^(\||•|-|×\d+(–\d+)?|\|\|:|:\|\||\[x\]|\d(st|nd|rd):|\(end\))$/;
 
 // a line of nothing but chords and markers — lyrics are left alone
 // a chord in brackets is one the chart anticipates or treats as optional
@@ -825,7 +772,7 @@ SONGS.forEach((song, i) => {
 
     const pre = document.createElement("pre");
     s.appendChild(pre);
-    blocks.push({ song: i, pre: pre, lines: sec.lines, shift: sec.shift || 0 });
+    blocks.push({ song: i, pre: pre, sec: s, same: !!sec.same, lines: sec.lines, shift: sec.shift || 0 });
 
     sheet.appendChild(s);
   });
@@ -898,6 +845,8 @@ function render() {
   blocks.forEach((b) => {
     b.pre.textContent = "";
     const key = letters ? shiftKey(SONGS[b.song].key, b.shift) : null;
+    // a section that only repeats an earlier one in another key reads the same in numbers
+    b.sec.hidden = b.same && !letters;
     b.lines.forEach((line) => {
       const chords = isChordLine(line);
       const row = document.createElement("span");
