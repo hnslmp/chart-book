@@ -93,29 +93,6 @@
   }
   .brand span { display: block; font-weight: 400; letter-spacing: .22em; color: var(--muted); }
 
-  .toggle {
-    display: flex;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .toggle button {
-    font-family: var(--sans);
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .18em;
-    color: var(--muted);
-    background: transparent;
-    border: 0;
-    padding: 0 20px;
-    min-height: 44px;
-    cursor: pointer;
-    transition: background .15s ease, color .15s ease;
-  }
-  .toggle button + button { border-left: 1px solid var(--rule); }
-  .toggle button:hover { color: var(--ink); }
-  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -133,6 +110,8 @@
     border-top: 1px solid var(--rule);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
+  .dock { display: flex; }
+  .dock nav { flex: 1 1 auto; min-width: 0; }
   .dock ol { list-style: none; margin: 0; padding: 0; display: flex; }
   .dock li { flex: 1 1 0; min-width: 0; }
   .dock li + li { border-left: 1px solid var(--rule); }
@@ -164,9 +143,36 @@
   .dock a:hover { color: var(--ink); }
   .dock a[aria-current="true"] { background: var(--ink); color: var(--on-ink); }
   .dock a:focus-visible { outline-offset: -4px; }
+  /* numbers / key switch: the right end of the dock, set apart by a heavier rule */
+  .toggle { display: flex; flex: 0 0 auto; border-left: 3px double var(--rule); }
+  .toggle button {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-top: 3px solid transparent;
+    padding: 0 14px;
+    min-width: 72px;
+    min-height: 76px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .toggle button + button { border-left: 1px solid var(--rule); }
+  .toggle button:hover { color: var(--ink); }
+  .toggle button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--ink); }
+  .toggle button:focus-visible { outline-offset: -4px; }
   /* keep the last chart clear of the dock */
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  @media (max-width: 599px) { .dock a { min-height: 64px; } .dock a .n { font-size: 24px; } .dock a .t { display: none; } }
+  @media (max-width: 599px) {
+    .dock a { min-height: 64px; } .dock a .n { font-size: 24px; } .dock a .t { display: none; }
+    .toggle button { min-height: 64px; min-width: 0; padding: 0 9px; font-size: 9px; letter-spacing: .08em; }
+  }
 
   /* ---- Page ---------------------------------------------------------- */
   .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 96px; }
@@ -314,17 +320,19 @@
 <body>
 <header class="bar">
   <h1 class="brand">Song List<span>Sunday 6 Dec</span></h1>
-  <div class="toggle" role="group" aria-label="Chart display">
-    <button id="btn-num" type="button" aria-pressed="true">Numbers</button>
-    <button id="btn-key" type="button" aria-pressed="false">Key</button>
-  </div>
 </header>
 
 <div class="wrap">
   <main id="songs"></main>
 </div>
 
-<nav class="dock" aria-label="Jump to song"><ol id="dock"></ol></nav>
+<div class="dock">
+  <nav aria-label="Jump to song"><ol id="dock"></ol></nav>
+  <div class="toggle" role="group" aria-label="Chart display">
+    <button id="btn-num" type="button" aria-pressed="true">Numbers</button>
+    <button id="btn-key" type="button" aria-pressed="false">Key</button>
+  </div>
+</div>
 
 <script>
 // choruses that come back a tone up are the same numbers, so they are written once
