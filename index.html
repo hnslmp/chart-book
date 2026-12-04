@@ -169,6 +169,50 @@
   }
   @media (min-width: 760px) { .nav { padding: 0 32px; } .nav a { font-size: 12px; } }
 
+  /* ---- Bottom dock: big number buttons for jumping between songs live -- */
+  .dock {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .dock ol { list-style: none; margin: 0; padding: 0; display: flex; }
+  .dock li { flex: 1 1 0; min-width: 0; }
+  .dock li + li { border-left: 1px solid var(--rule); }
+  .dock a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+    padding: 8px 6px;
+    color: var(--muted);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background .15s ease, color .15s ease;
+  }
+  .dock a .n { font-family: var(--mono); font-size: 30px; line-height: 1; font-weight: 600; }
+  .dock a .t {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+  .dock a:hover { color: var(--ink); }
+  .dock a[aria-current="true"] { background: var(--ink); color: var(--on-ink); }
+  .dock a:focus-visible { outline-offset: -4px; }
+  /* keep the last chart clear of the dock */
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  @media (max-width: 599px) { .dock a { min-height: 64px; } .dock a .n { font-size: 24px; } .dock a .t { display: none; } }
+
   /* ---- Page ---------------------------------------------------------- */
   .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 96px; }
 
@@ -305,7 +349,8 @@
   }
 
   @media print {
-    .bar, .nav { display: none; }
+    .bar, .nav, .dock { display: none; }
+    body { padding-bottom: 0; }
     .sheet, .sheet.wide { columns: 2; }
     .song + .song { break-before: page; }
   }
@@ -324,6 +369,8 @@
 <div class="wrap">
   <main id="songs"></main>
 </div>
+
+<nav class="dock" aria-label="Jump to song"><ol id="dock"></ol></nav>
 
 <script>
 // choruses that come back a tone up are the same numbers, so they are written once
@@ -708,6 +755,7 @@ function toLetters(line, key) {
 // ---- Build ------------------------------------------------------------
 const main = document.getElementById("songs");
 const nav = document.getElementById("nav");
+const dock = document.getElementById("dock");
 const btnNum = document.getElementById("btn-num");
 const btnKey = document.getElementById("btn-key");
 const blocks = [];
@@ -727,6 +775,22 @@ SONGS.forEach((song, i) => {
   a.appendChild(document.createTextNode(song.title));
   li.appendChild(a);
   nav.appendChild(li);
+
+  // the same jump, as a big number at the bottom of the screen
+  const dli = document.createElement("li");
+  const da = document.createElement("a");
+  da.href = "#song-" + (i + 1);
+  da.setAttribute("aria-label", "Song " + (i + 1) + ": " + song.title);
+  const dn = document.createElement("span");
+  dn.className = "n";
+  dn.textContent = String(i + 1);
+  const dt = document.createElement("span");
+  dt.className = "t";
+  dt.textContent = song.title.split(" / ")[0];
+  da.appendChild(dn);
+  da.appendChild(dt);
+  dli.appendChild(da);
+  dock.appendChild(dli);
 
   const head = document.createElement("div");
   head.className = "head";
@@ -807,12 +871,12 @@ SONGS.forEach((song, i) => {
 });
 
 // ---- Nav: mark the song currently in view ------------------------------
-const navLinks = Array.from(nav.querySelectorAll("a"));
+const navLinks = Array.from(document.querySelectorAll("#nav a, #dock a"));
 function setCurrent(id) {
   navLinks.forEach((l) => {
     const on = l.getAttribute("href") === "#" + id;
     if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
-    if (on && l.scrollIntoView) l.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (on && l.scrollIntoView && nav.contains(l)) l.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
 }
 if ("IntersectionObserver" in window) {
