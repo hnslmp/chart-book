@@ -119,55 +119,10 @@
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-  /* ---- Song nav ------------------------------------------------------ */
-  .nav {
-    position: sticky;
-    top: calc(env(safe-area-inset-top, 0px) + 73px);
-    z-index: 9;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule-2);
-    padding: 0 20px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 0 4px;
-    white-space: nowrap;
-  }
-  .nav a {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    min-height: 44px;
-    padding: 12px 10px 10px;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .14em;
-    border-bottom: 2px solid transparent;
-    transition: color .15s ease, border-color .15s ease;
-  }
-  .nav a .n { font-family: var(--mono); font-weight: 400; letter-spacing: 0; font-size: 10px; }
-  .nav a:hover { color: var(--ink); }
-  .nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-  .song { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 140px); }
+  /* ---- Anchors -------------------------------------------------------- */
+  .song { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 90px); }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  /* tablets and up: wrap the titles instead of scrolling sideways */
-  @media (min-width: 600px) {
-    .nav { overflow-x: visible; }
-    .nav ol { flex-wrap: wrap; white-space: normal; }
-    .nav a { white-space: nowrap; }
-  }
-  @media (min-width: 760px) { .nav { padding: 0 32px; } .nav a { font-size: 12px; } }
 
   /* ---- Bottom dock: big number buttons for jumping between songs live -- */
   .dock {
@@ -349,7 +304,7 @@
   }
 
   @media print {
-    .bar, .nav, .dock { display: none; }
+    .bar, .dock { display: none; }
     body { padding-bottom: 0; }
     .sheet, .sheet.wide { columns: 2; }
     .song + .song { break-before: page; }
@@ -364,7 +319,6 @@
     <button id="btn-key" type="button" aria-pressed="false">Key</button>
   </div>
 </header>
-<nav class="nav" aria-label="Songs"><ol id="nav"></ol></nav>
 
 <div class="wrap">
   <main id="songs"></main>
@@ -754,7 +708,6 @@ function toLetters(line, key) {
 
 // ---- Build ------------------------------------------------------------
 const main = document.getElementById("songs");
-const nav = document.getElementById("nav");
 const dock = document.getElementById("dock");
 const btnNum = document.getElementById("btn-num");
 const btnKey = document.getElementById("btn-key");
@@ -765,18 +718,7 @@ SONGS.forEach((song, i) => {
   art.className = "song";
   art.id = "song-" + (i + 1);
 
-  const li = document.createElement("li");
-  const a = document.createElement("a");
-  a.href = "#song-" + (i + 1);
-  const an = document.createElement("span");
-  an.className = "n";
-  an.textContent = String(i + 1).padStart(2, "0");
-  a.appendChild(an);
-  a.appendChild(document.createTextNode(song.title));
-  li.appendChild(a);
-  nav.appendChild(li);
-
-  // the same jump, as a big number at the bottom of the screen
+  // one big number per song in the dock at the bottom of the screen
   const dli = document.createElement("li");
   const da = document.createElement("a");
   da.href = "#song-" + (i + 1);
@@ -870,13 +812,12 @@ SONGS.forEach((song, i) => {
   main.appendChild(art);
 });
 
-// ---- Nav: mark the song currently in view ------------------------------
-const navLinks = Array.from(document.querySelectorAll("#nav a, #dock a"));
+// ---- Dock: mark the song currently in view ------------------------------
+const navLinks = Array.from(dock.querySelectorAll("a"));
 function setCurrent(id) {
   navLinks.forEach((l) => {
     const on = l.getAttribute("href") === "#" + id;
     if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
-    if (on && l.scrollIntoView && nav.contains(l)) l.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
 }
 if ("IntersectionObserver" in window) {
@@ -890,9 +831,9 @@ if ("IntersectionObserver" in window) {
 }
 setCurrent("song-1");
 
-// anchors land below the sticky bar and nav, whatever height they wrap to
+// anchors land below the sticky bar, whatever height it wraps to
 function setScrollOffset() {
-  const h = document.querySelector(".bar").offsetHeight + nav.parentElement.offsetHeight + 16;
+  const h = document.querySelector(".bar").offsetHeight + 16;
   main.querySelectorAll(".song").forEach((el) => { el.style.scrollMarginTop = h + "px"; });
 }
 setScrollOffset();
