@@ -770,6 +770,32 @@ if ("IntersectionObserver" in window) {
 }
 setCurrent("song-1");
 
+// A dock tap scrolls so the song's title sits just under the header bar. The scroll is done
+// here rather than left to the #anchor jump, which can land with the title above the screen
+// on iPad Safari; a second pass corrects for the toolbar resizing while the page moves.
+function titleTop(song) {
+  const head = song.querySelector(".head");
+  const bar = document.querySelector(".bar").getBoundingClientRect();
+  return Math.max(0, Math.round(window.scrollY + head.getBoundingClientRect().top - bar.bottom - 18));
+}
+function goToSong(id) {
+  const song = document.getElementById(id);
+  if (!song) return;
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: titleTop(song), behavior: calm ? "instant" : "smooth" });
+  setCurrent(id);
+  clearTimeout(goToSong.timer);
+  goToSong.timer = setTimeout(() => {
+    const want = titleTop(song);
+    if (Math.abs(want - window.scrollY) > 4) window.scrollTo({ top: want, behavior: "instant" });
+  }, 700);
+  if (history.replaceState) history.replaceState(null, "", "#" + id);
+}
+navLinks.forEach((l) => l.addEventListener("click", (e) => {
+  e.preventDefault();
+  goToSong(l.getAttribute("href").slice(1));
+}));
+
 // anchors land below the sticky bar, whatever height it wraps to
 function setScrollOffset() {
   const h = document.querySelector(".bar").offsetHeight + 16;
