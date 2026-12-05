@@ -276,23 +276,11 @@
   @media (min-width: 1100px) { .sheet.wide pre { font-size: 17px; } }
 
   /* ---- Flow ---------------------------------------------------------- */
-  .flow { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--rule-2); }
-  .flow p { margin: 0; }
-  .flow .steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 10px;
-    align-items: baseline;
-    font-size: 13px;
-    color: var(--ink-2);
-  }
-  .flow .steps .sep { color: var(--muted); }
 
   @media (min-width: 760px) {
     body { font-size: 15px; }
     .wrap { padding: 52px 32px 112px; }
     pre { font-size: 21px; }
-    .flow .steps { font-size: 14px; }
   }
   @media (min-width: 820px) {
     .sheet { columns: 2; column-gap: 56px; }
@@ -416,8 +404,7 @@ const SONGS = [
         "5     1    5   1",
         "Lahir Raja Mulia",
       ]},
-    ],
-    map: ["Bait 1", "Bait 2", "Bait 1"]
+    ]
   },
   {
     title: "Unity",
@@ -451,8 +438,7 @@ const SONGS = [
       ]},
       { name: "Chorus", lines: UNITY_CHORUS },
       { name: "Chorus", note: "up a tone", shift: 2, same: true, lines: UNITY_CHORUS },
-    ],
-    map: ["Intro 1A", "Intro 1B", "Verse", "Pre-Chorus", "Chorus", "Intro 2A", "Verse", "Pre-Chorus", "Chorus", "Interlude", "Chorus (drums)", "Chorus ↑ tone"]
+    ]
   },
   {
     title: "Setia Dan Benar",
@@ -505,8 +491,7 @@ const SONGS = [
         "| 4  1  2m  5 |",
         "| 1  •  •  • |",
       ]},
-    ],
-    map: ["Intro ×2", "Verse", "Chorus", "Verse", "Chorus", "Bridge", "Chorus (lifts a tone at “Yesus Kau sumber…”)", "Chorus ↑ tone", "Outro"]
+    ]
   },
   {
     title: "Tetap Kau Tuhan",
@@ -530,8 +515,7 @@ const SONGS = [
       // the recording lifts twice inside the last chorus: a semitone for the first half, a tone for the second
       { name: "Chorus", note: "last time — first half, up a semitone", shift: 1, same: true, lines: TETAP_CHORUS.slice(0, 8) },
       { name: "…up a tone", note: "second half", shift: 2, same: true, lines: TETAP_CHORUS.slice(8) },
-    ],
-    map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Chorus: 1st half ↑ semitone, 2nd half ↑ tone"]
+    ]
   },
   {
     title: "Kasih Karunia",
@@ -613,8 +597,7 @@ const SONGS = [
         "     2nd: 3  6m 1",
         "     3rd: 5  1  (end)",
       ]},
-    ],
-    map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Bridge ↑ tone", "Instrumental", "Chorus ↑ tone (overtone)", "Coda"]
+    ]
   },
 ];
 
@@ -784,30 +767,6 @@ SONGS.forEach((song, i) => {
   });
 
   art.appendChild(sheet);
-
-  if (!song.map) { main.appendChild(art); return; }
-
-  const flow = document.createElement("div");
-  flow.className = "flow";
-  const flowName = document.createElement("p");
-  flowName.className = "sec-name";
-  flowName.textContent = "Flow";
-  flow.appendChild(flowName);
-  const steps = document.createElement("p");
-  steps.className = "steps";
-  song.map.forEach((step, j) => {
-    if (j > 0) {
-      const sep = document.createElement("span");
-      sep.className = "sep";
-      sep.textContent = "/";
-      steps.appendChild(sep);
-    }
-    const sp = document.createElement("span");
-    sp.textContent = step;
-    steps.appendChild(sp);
-  });
-  flow.appendChild(steps);
-  art.appendChild(flow);
 
   main.appendChild(art);
 });
