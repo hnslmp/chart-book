@@ -651,7 +651,10 @@ function isChordLine(line) {
 // reads Bb and the key of E reads F#. 12 keys, indexed by pitch class.
 const KEY_PC = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, "F#": 6, G: 7, Ab: 8, A: 9, Bb: 10, B: 11 };
 const KEY_ORDER = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-const KEY_LABEL = { Db: "D♭", Eb: "E♭", "F#": "F♯", Ab: "A♭", Bb: "B♭" };
+const KEY_LABEL = { Db: "C♯", Eb: "D♯", "F#": "F♯", Ab: "G♯", Bb: "A♯" };
+// the band reads sharps: every note is named from this list, so A♭ shows as G♯ and B♭ as A♯
+const NOTE_PC = { C: 0, "C#": 1, Db: 1, D: 2, "D#": 3, Eb: 3, E: 4, F: 5, "F#": 6, Gb: 6, G: 7, "G#": 8, Ab: 8, A: 9, "A#": 10, Bb: 10, B: 11 };
+const SHARP_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 const SCALES = {
   C:    ["C", "D", "E", "F", "G", "A", "B"],
   Db:   ["Db", "Eb", "F", "Gb", "Ab", "Bb", "C"],
@@ -680,14 +683,11 @@ function shiftKey(key, semitones) {
   return KEY_ORDER[(KEY_PC[key] + (semitones || 0) + 12) % 12];
 }
 
-// an accidental moves the scale note a semitone: D → Db, Bb → B, F# → F
+// an accidental moves the scale note a semitone; the result is always spelled with a sharp
 function degree(key, acc, num) {
-  const name = SCALES[key][Number(num) - 1];
-  if (!acc) return name;
-  if (acc === "b" || acc === "♭") {
-    return name.endsWith("#") ? name.slice(0, -1) : name + "b";
-  }
-  return name.endsWith("b") ? name.slice(0, -1) : name + "#";
+  const pc = NOTE_PC[SCALES[key][Number(num) - 1]];
+  const move = !acc ? 0 : (acc === "b" || acc === "♭") ? -1 : 1;
+  return SHARP_NAMES[(pc + move + 12) % 12];
 }
 
 function toLetters(line, key) {
