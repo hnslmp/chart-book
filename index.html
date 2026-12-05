@@ -526,20 +526,11 @@ const SONGS = [
         "2m                    5",
         "T'lah menebus s'tiap dosaku.",
       ]},
-      { name: "Verse 2", lines: [
-        "1              6m",
-        "Sangat ajaib kemurahanMu",
-        "    4      3m        5",
-        "Tak akan dapat kupahami",
-        "  4       5     3m   6m",
-        "Betapa limpah karuniaMu",
-        "2m                  5",
-        "Mengangkatku jadi milikMu.",
-      ]},
+      // sits where Verse 2 was; the set skips straight to it
+      { name: "Chorus", note: "last time — second half, up a tone", shift: 2, same: true, lines: TETAP_CHORUS.slice(8) },
       { name: "Chorus", lines: TETAP_CHORUS },
       // the recording lifts twice inside the last chorus: a semitone for the first half, a tone for the second
       { name: "Chorus", note: "last time — first half, up a semitone", shift: 1, same: true, lines: TETAP_CHORUS.slice(0, 8) },
-      { name: "…up a tone", note: "second half", shift: 2, same: true, lines: TETAP_CHORUS.slice(8) },
     ],
     map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Chorus: 1st half ↑ semitone, 2nd half ↑ tone"]
   },
