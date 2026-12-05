@@ -537,9 +537,11 @@ const SONGS = [
         "Mengangkatku jadi milikMu.",
       ]},
       { name: "Chorus", lines: TETAP_CHORUS },
-      { name: "Chorus", note: "last time, up a tone — not in the source chart", shift: 2, same: true, lines: TETAP_CHORUS },
+      // the recording lifts twice inside the last chorus: a semitone for the first half, a tone for the second
+      { name: "Chorus", note: "last time — first half, up a semitone", shift: 1, same: true, lines: TETAP_CHORUS.slice(0, 8) },
+      { name: "…up a tone", note: "second half", shift: 2, same: true, lines: TETAP_CHORUS.slice(8) },
     ],
-    map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Chorus ↑ tone"]
+    map: ["Intro", "Verse 1", "Chorus", "Verse 2", "Chorus", "Chorus: 1st half ↑ semitone, 2nd half ↑ tone"]
   },
   {
     title: "Kasih Karunia",
