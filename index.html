@@ -178,6 +178,8 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 96px; }
 
   .song + .song { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--rule); }
+  /* the last song gets a screen's worth of room, so its title can reach the top like the others */
+  .song:last-child { min-height: calc(100vh - 150px); min-height: calc(100dvh - 150px); }
 
   .head {
     display: flex;
@@ -302,6 +304,7 @@
     body { padding-bottom: 0; }
     .sheet, .sheet.wide { columns: 2; }
     .song + .song { break-before: page; }
+    .song:last-child { min-height: 0; }
   }
 </style>
 </head>
@@ -825,6 +828,17 @@ navLinks.forEach((l) => l.addEventListener("click", (e) => {
   e.preventDefault();
   goToSong(l.getAttribute("href").slice(1));
 }));
+
+// number keys jump to that song, for a keyboard or pedal paired with the iPad
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  // e.code covers the number row and the keypad whatever the layout or Shift state
+  const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code) || /^([1-9])$/.exec(e.key);
+  if (!m || Number(m[1]) > SONGS.length) return;
+  e.preventDefault();
+  goToSong("song-" + m[1]);
+});
 
 // anchors land below the sticky bar, whatever height it wraps to
 function setScrollOffset() {
