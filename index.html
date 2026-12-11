@@ -130,6 +130,17 @@
     transition: background .15s ease, color .15s ease;
   }
   .dock a .n { font-family: var(--mono); font-size: 30px; line-height: 1; font-weight: 600; }
+  .dock a .top { display: flex; align-items: center; gap: 9px; }
+  .dock a .k {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0D0E10;
+    background: #FFD60A;
+    border-radius: 3px;
+    padding: 4px 7px;
+  }
   .dock a .t {
     max-width: 100%;
     overflow: hidden;
@@ -171,6 +182,7 @@
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 599px) {
     .dock a { min-height: 64px; } .dock a .n { font-size: 24px; } .dock a .t { display: none; }
+    .dock a .top { gap: 6px; } .dock a .k { font-size: 15px; padding: 3px 5px; }
     .toggle button { min-height: 64px; min-width: 0; padding: 0 9px; font-size: 9px; letter-spacing: .08em; }
   }
 
@@ -208,13 +220,13 @@
   /* the key the song is played in, sat right beside its title */
   .head .key {
     font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 700;
     line-height: 1;
-    color: var(--ink-2);
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    padding: 5px 8px;
+    color: #0D0E10;
+    background: #FFD60A;   /* stage yellow: the one colour on the page, same in light and dark */
+    border-radius: 4px;
+    padding: 5px 12px;
     white-space: nowrap;
   }
 
@@ -750,7 +762,16 @@ SONGS.forEach((song, i) => {
   const dt = document.createElement("span");
   dt.className = "t";
   dt.textContent = song.title.split(" / ")[0];
-  da.appendChild(dn);
+  // the song's key rides beside its number, in the same yellow as beside the title
+  const dk = document.createElement("span");
+  dk.className = "k";
+  dk.textContent = keyLabel(song.key);
+  const dtop = document.createElement("span");
+  dtop.className = "top";
+  dtop.appendChild(dn);
+  dtop.appendChild(dk);
+  da.setAttribute("aria-label", "Song " + (i + 1) + ": " + song.title + ", key of " + keyLabel(song.key));
+  da.appendChild(dtop);
   da.appendChild(dt);
   dli.appendChild(da);
   dock.appendChild(dli);
