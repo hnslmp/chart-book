@@ -155,7 +155,7 @@
   .dock a[aria-current="true"] { background: var(--ink); color: var(--on-ink); }
   .dock a:focus-visible { outline-offset: -4px; }
   /* numbers / key switch: the right end of the dock, set apart by a heavier rule */
-  .toggle { display: flex; flex: 0 0 auto; border-left: 3px double var(--rule); }
+  .toggle { position: relative; display: flex; flex: 0 0 auto; border-left: 3px double var(--rule); }
   .toggle button {
     font-family: var(--sans);
     font-size: 10px;
@@ -178,6 +178,25 @@
   .toggle button:hover { color: var(--ink); }
   .toggle button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--ink); }
   .toggle button:focus-visible { outline-offset: -4px; }
+  /* keycap for the 0 shortcut, shown only where there is a keyboard and mouse (a Mac, not the iPad) */
+  .toggle kbd { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .toggle kbd {
+      display: block;
+      position: absolute;
+      top: 8px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      color: #0D0E10;
+      background: #FFD60A;
+      border-radius: 3px;
+      padding: 3px 6px;
+    }
+  }
   /* keep the last chart clear of the dock */
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 599px) {
@@ -334,6 +353,7 @@
   <div class="toggle" role="group" aria-label="Chart display">
     <button id="btn-num" type="button" aria-pressed="true">Numbers</button>
     <button id="btn-key" type="button" aria-pressed="false">Key</button>
+    <kbd aria-hidden="true" title="Press 0 to switch">0</kbd>
   </div>
 </div>
 
@@ -775,10 +795,15 @@ navLinks.forEach((l) => l.addEventListener("click", (e) => {
   goToSong(l.getAttribute("href").slice(1));
 }));
 
-// number keys jump to that song, for a keyboard or pedal paired with the iPad
+// number keys jump to that song, for a keyboard or pedal paired with the iPad; 0 flips Numbers/Key
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (/^(?:Digit|Numpad)0$/.test(e.code) || e.key === "0") {
+    e.preventDefault();
+    setMode(mode === "key" ? "numbers" : "key");
+    return;
+  }
   // e.code covers the number row and the keypad whatever the layout or Shift state
   const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code) || /^([1-9])$/.exec(e.key);
   if (!m || Number(m[1]) > SONGS.length) return;
