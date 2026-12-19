@@ -271,6 +271,23 @@
     letter-spacing: .2em;
     color: var(--muted);
   }
+  .divider {
+    column-span: all;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 40px 0 28px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--ink);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    border-top: 2px solid var(--ink);
+  }
   .sec-name .note {
     text-transform: none;
     letter-spacing: 0;
@@ -450,25 +467,6 @@ const SONGS = [
       { name: "Intro", lines: [
         "| 1  4  5  4 |  ×4",
       ]},
-      { name: "Intro lick", note: "guitar, 9th position from B on the D string · 2 bars ×4 · A and the first G are light, often left out", lines: [
-        "  1 e & a 2 e & a 3 e & a 4 e & a",
-        "B|--------------------------------|",
-        "G|------12----------9---12--9-----|",
-        "D|----9-----12--9---10------------|",
-        "  1 e & a 2 e & a 3 e & a 4 e & a",
-        "B|------10------------------------|",
-        "G|----------11----------12--9-----|",
-        "D|10h12-----------10--------------|",
-      ]},
-      { name: "Rhythm shapes", note: "guitar, key of G · let each chord ring and re-strike on every change, the pushed ones too · accents 1, a, & of 2 / 3, a, & of 4", lines: [
-        "  G     Cadd9 D     Em7   A/C#",
-        "e|3     0     2     3     0",
-        "B|3     3     3     3     2",
-        "G|0     0     2     0     2",
-        "D|0     2     0     2     x",
-        "A|2     3     x     2     4",
-        "E|3     x     x     0     x",
-      ]},
       { name: "Verse", lines: [
         "1      4    5               1",
         "Hallelujah, let the praises ring",
@@ -503,43 +501,8 @@ const SONGS = [
         "| 1  •  •  • | 1  •  •  • |",
         "| 1  4  5  4 |  ×4",
       ]},
-      { name: "Interlude solo", note: "lead, pentatonic box 1 at the 12th fret · bars 5–8 of the Interlude, into the Lift · b = bend a whole step, r = release, h/p = hammer/pull, ~ = vibrato · notes in order; rhythm by ear", lines: [
-        "bar 5  G → C  · bend on the & of 2",
-        "e|-13b15~~~~~~~~~~~~\\-|",
-        "B|--------------------|",
-        "G|--------------------|",
-        "bar 6  D → C  · beats 1–2",
-        "e|-15--13--12-h13-p12----|",
-        "B|--------------------15-|",
-        "G|-----------------------|",
-        "bar 6  · beats 3–4",
-        "e|-12----13p12--------------------|",
-        "B|----15-------12-13-p12----------|",
-        "G|-----------------------14-14b16-|",
-        "bar 7  G → C",
-        "e|-----------------------------------|",
-        "B|----------------------15-----------|",
-        "G|-r14-12-h14-p12-14b16----14b16-r14-|",
-        "bar 8  D, then the run into A",
-        "e|------------------------------|",
-        "B|---------------------12-14-15-|",
-        "G|-p12-12-h14-11-13-14----------|",
-        "bar 9  A (the Lift)",
-        "e|-12~~~~~~~~~~-------|",
-        "B|--------------15-14-|",
-        "G|--------------------|",
-      ]},
       { name: "Lift", note: "up a tone — everything after is in A", shift: 2, lines: [
         "| 1  4  5  4 |  ×2",
-      ]},
-      { name: "Rhythm shapes in A", note: "guitar, from the Lift on · mostly held chords; the Outro gets choppy", lines: [
-        "  A     D     E     F#m7  B/D#  Bm7",
-        "e|0     2     7     0     x     2",
-        "B|2     3     9     2     4     3",
-        "G|2     2     9     2     4     2",
-        "D|2     0     9     2     4     0",
-        "A|0     x     7     x     6     2",
-        "E|x     x     x     2     x     x",
       ]},
       { name: "Verse — up a tone", note: "as the Verse — only the last line differs", shift: 2, lines: [
         "     4      5              1    4/5",
@@ -559,6 +522,54 @@ const SONGS = [
       ]},
       { name: "Outro", note: "up a tone", shift: 2, lines: [
         "| 4  5  4  1 | 4  5  •  1 |",
+      ]},
+      { name: "Verse", divider: "Simple version", note: "the bass chords only · 1 4 5 1 6 2 4 5 all the way · Intro, Instrumentals, Lift, Ending and Outro as above", lines: [
+        "1      4    5               1",
+        "Hallelujah, let the praises ring",
+        "       6m      2",
+        "To the King of kings",
+        "       4      5",
+        "To the Lord of everything",
+        "1       4          5           1",
+        "Let the heavens and the earth proclaim",
+        "6m     2    4               5",
+        "Hallelujah, blessed be Your Name",
+      ]},
+      { name: "Chorus", lines: [
+        "1        4       5           1",
+        "Ha.. Hallelujah, we lift You high",
+        "         6m         2         4    5",
+        "With our hearts and voices we glorify",
+        "1        4       5               1",
+        "Ha.. Hallelujah, let the earth resound",
+        "         6m            2",
+        "With the sound of Your grace",
+        "         4    5    1",
+        "with the love that abounds",
+      ]},
+      { name: "Verse — up a tone", note: "after the Lift, in A", shift: 2, same: true, lines: [
+        "1      4    5               1",
+        "Hallelujah, let the praises ring",
+        "       6m      2",
+        "To the King of kings",
+        "       4      5",
+        "To the Lord of everything",
+        "1       4          5           1",
+        "Let the heavens and the earth proclaim",
+        "6m     2    4               5",
+        "Hallelujah, blessed be Your Name",
+      ]},
+      { name: "Chorus — up a tone", note: "in A", shift: 2, same: true, lines: [
+        "1        4       5           1",
+        "Ha.. Hallelujah, we lift You high",
+        "         6m         2         4    5",
+        "With our hearts and voices we glorify",
+        "1        4       5               1",
+        "Ha.. Hallelujah, let the earth resound",
+        "         6m            2",
+        "With the sound of Your grace",
+        "         4    5    1",
+        "with the love that abounds",
       ]},
     ]
   },
@@ -809,6 +820,13 @@ SONGS.forEach((song, i) => {
   sheet.className = "sheet wide";
 
   song.sections.forEach((sec) => {
+    // a divider sets off a second version of the chart, e.g. a simpler one
+    if (sec.divider) {
+      const d = document.createElement("p");
+      d.className = "divider";
+      d.textContent = sec.divider;
+      sheet.appendChild(d);
+    }
     const s = document.createElement("div");
     s.className = "sec";
 
