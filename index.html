@@ -209,8 +209,8 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 96px; }
 
   .song + .song { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--rule); }
-  /* the last song gets a screen's worth of room, so its title can reach the top like the others */
-  .song:last-child { min-height: calc(100vh - 150px); min-height: calc(100dvh - 150px); }
+  /* the page ends with a screen's worth of room, so the last song's title can reach the top like the others */
+  .p16 { min-height: calc(100vh - 150px); min-height: calc(100dvh - 150px); }
 
   .head {
     display: flex;
@@ -357,12 +357,40 @@
     pre { font-size: 23px; }
   }
 
+  /* ---- P16 channel directory, after the songs ------------------------ */
+  .p16 { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--rule); }
+  .p16 h2 {
+    margin: 0 0 24px;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .p16-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 700px) { .p16-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+  .p16 table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 16px; }
+  .p16 caption {
+    text-align: left;
+    padding-bottom: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--muted);
+  }
+  .p16 th, .p16 td { padding: 7px 0; border-bottom: 1px solid var(--rule-2); text-align: left; }
+  .p16 th { width: 3em; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .p16 td { color: var(--ink-2); }
+  .p16 td.na { color: var(--muted); }
+  .p16-note { margin: 18px 0 0; font-size: 12px; color: var(--muted); }
+
   @media print {
     .bar, .dock { display: none; }
     body { padding-bottom: 0; }
     .sheet, .sheet.wide { columns: 2; }
     .song + .song { break-before: page; }
-    .song:last-child { min-height: 0; }
+    .p16 { min-height: 0; break-before: page; }
   }
 </style>
 </head>
@@ -373,6 +401,54 @@
 
 <div class="wrap">
   <main id="songs"></main>
+  <section class="p16" aria-labelledby="p16-title">
+    <h2 id="p16-title">Behringer P16 channels</h2>
+    <div class="p16-grid">
+    <table>
+      <caption>P16 Mascot</caption>
+      <tbody>
+        <tr><th scope="row">1</th><td>Drum L</td></tr>
+        <tr><th scope="row">2</th><td>Drum R</td></tr>
+        <tr><th scope="row">3</th><td>Keyboard L</td></tr>
+        <tr><th scope="row">4</th><td>Keyboard R</td></tr>
+        <tr><th scope="row">5</th><td>Sequencer L</td></tr>
+        <tr><th scope="row">6</th><td>Sequencer R</td></tr>
+        <tr><th scope="row">7</th><td>Bass (mono)</td></tr>
+        <tr><th scope="row">8</th><td class="na">N/A</td></tr>
+        <tr><th scope="row">9</th><td>WL P16</td></tr>
+        <tr><th scope="row">10</th><td>Singer P16</td></tr>
+        <tr><th scope="row">11</th><td>EV (Preacher)</td></tr>
+        <tr><th scope="row">12</th><td>HS (Preacher)</td></tr>
+        <tr><th scope="row">13</th><td>E. Guitar (mono)</td></tr>
+        <tr><th scope="row">14</th><td>Click</td></tr>
+        <tr><th scope="row">15</th><td>MD</td></tr>
+        <tr><th scope="row">16</th><td>Multimedia</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>P16 City</caption>
+      <tbody>
+        <tr><th scope="row">1</th><td>Keyboard L</td></tr>
+        <tr><th scope="row">2</th><td>Keyboard R</td></tr>
+        <tr><th scope="row">3</th><td>E. Guitar L</td></tr>
+        <tr><th scope="row">4</th><td>E. Guitar R</td></tr>
+        <tr><th scope="row">5</th><td>Bass (mono)</td></tr>
+        <tr><th scope="row">6</th><td>Snare</td></tr>
+        <tr><th scope="row">7</th><td>Kick</td></tr>
+        <tr><th scope="row">8</th><td>Drum L</td></tr>
+        <tr><th scope="row">9</th><td>Drum R</td></tr>
+        <tr><th scope="row">10</th><td class="na">N/A</td></tr>
+        <tr><th scope="row">11</th><td class="na">N/A</td></tr>
+        <tr><th scope="row">12</th><td>WL</td></tr>
+        <tr><th scope="row">13</th><td>Singer</td></tr>
+        <tr><th scope="row">14</th><td>Sequencer (mono)</td></tr>
+        <tr><th scope="row">15</th><td>Click</td></tr>
+        <tr><th scope="row">16</th><td>MD</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="p16-note">Last updated 24 Oct 2026</p>
+  </section>
 </div>
 
 <div class="dock">
