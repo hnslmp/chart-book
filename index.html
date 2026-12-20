@@ -271,6 +271,16 @@
     letter-spacing: .2em;
     color: var(--muted);
   }
+  /* a band call the whole team must see: stage yellow, same in light and dark */
+  .sec.alert {
+    background: #FFD60A;
+    color: #0D0E10;
+    border-radius: 4px;
+    padding: 12px 14px 10px;
+  }
+  .sec.alert .sec-name { color: #0D0E10; font-size: 12px; }
+  .sec.alert pre { border-left-color: rgba(13,14,16,.35); }
+  .sec.alert pre .cl, .sec.alert pre .ly { color: #0D0E10; }
   .divider {
     column-span: all;
     display: flex;
@@ -606,6 +616,9 @@ const SONGS = [
         "2m               5sus4    1      3m  1  3m",
         "Anugrah-Mu besar melimpah bagiku",
       ]},
+      { name: "Overtune to D", alert: true, note: "up a tone, then open worship on these four", shift: 2, lines: [
+        "| 4  3m  2m  5 |",
+      ]},
     ]
   },
   {
@@ -836,7 +849,7 @@ SONGS.forEach((song, i) => {
       sheet.appendChild(d);
     }
     const s = document.createElement("div");
-    s.className = "sec";
+    s.className = sec.alert ? "sec alert" : "sec";
 
     const name = document.createElement("p");
     name.className = "sec-name";
