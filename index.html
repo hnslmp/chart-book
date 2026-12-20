@@ -358,32 +358,39 @@
   }
 
   /* ---- P16 channel directory, after the songs ------------------------ */
-  .p16 { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--rule); }
+  .p16 { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--rule); }
   .p16 h2 {
-    margin: 0 0 24px;
-    font-size: clamp(22px, 4vw, 32px);
+    margin: 0 0 14px;
+    font-size: 15px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: -.01em;
     color: var(--ink);
   }
-  .p16-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-  @media (min-width: 700px) { .p16-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
-  .p16 table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 16px; }
+  .p16-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 560px; }
+  .p16 table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
   .p16 caption {
     text-align: left;
-    padding-bottom: 8px;
-    font-size: 11px;
+    padding-bottom: 6px;
+    font-size: 10px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: .2em;
     color: var(--muted);
   }
-  .p16 th, .p16 td { padding: 7px 0; border-bottom: 1px solid var(--rule-2); text-align: left; }
-  .p16 th { width: 3em; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .p16 caption .site {
+    margin-left: 4px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #FFD60A;   /* stage yellow, as on the key badges */
+    color: #0D0E10;
+    font-weight: 700;
+  }
+  .p16 th, .p16 td { padding: 2px 0; border-bottom: 1px solid var(--rule-2); text-align: left; white-space: nowrap; }
+  .p16 th { width: 2.4em; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .p16 td { color: var(--ink-2); }
   .p16 td.na { color: var(--muted); }
-  .p16-note { margin: 18px 0 0; font-size: 12px; color: var(--muted); }
+  .p16-note { margin: 10px 0 0; font-size: 10px; color: var(--muted); }
 
   @media print {
     .bar, .dock { display: none; }
@@ -405,7 +412,7 @@
     <h2 id="p16-title">Behringer P16 channels</h2>
     <div class="p16-grid">
     <table>
-      <caption>P16 Mascot</caption>
+      <caption>P16 <span class="site">Mascot</span></caption>
       <tbody>
         <tr><th scope="row">1</th><td>Drum L</td></tr>
         <tr><th scope="row">2</th><td>Drum R</td></tr>
@@ -426,7 +433,7 @@
       </tbody>
     </table>
     <table>
-      <caption>P16 City</caption>
+      <caption>P16 <span class="site">City</span></caption>
       <tbody>
         <tr><th scope="row">1</th><td>Keyboard L</td></tr>
         <tr><th scope="row">2</th><td>Keyboard R</td></tr>
