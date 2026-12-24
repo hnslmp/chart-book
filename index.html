@@ -328,22 +328,17 @@
   }
   pre .ly:last-child { padding-bottom: 0; }
 
-  /* lyric sheets set a touch smaller, and stay single-column until there is
-     room for two — .sheet.wide outranks the .sheet column rules by specificity. */
+  /* lyric sheets set a touch smaller, and stay single-column until there is room for two */
   .sheet.wide { columns: 1; }
   .sheet.wide pre { font-size: 14px; line-height: 1.5; }
   @media (min-width: 760px)  { .sheet.wide pre { font-size: 16px; } }
   @media (min-width: 1100px) { .sheet.wide pre { font-size: 17px; } }
 
-  /* ---- Flow ---------------------------------------------------------- */
-
   @media (min-width: 760px) {
     body { font-size: 15px; }
     .wrap { padding: 52px 32px 112px; }
-    pre { font-size: 21px; }
   }
   @media (min-width: 820px) {
-    .sheet { columns: 2; column-gap: 56px; }
     .sheet.wide { columns: 2; column-gap: 40px; }
     .sec { margin-bottom: 30px; }
   }
@@ -684,7 +679,6 @@ function isChordLine(line) {
 // ---- Numbers → letters ------------------------------------------------
 // keys are spelled the way their signature spells them, so the key of F
 // reads Bb and the key of E reads F#. 12 keys, indexed by pitch class.
-const KEY_PC = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, "F#": 6, G: 7, Ab: 8, A: 9, Bb: 10, B: 11 };
 const KEY_ORDER = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 const KEY_LABEL = { Db: "C♯", Eb: "D♯", "F#": "F♯", Ab: "G♯", Bb: "A♯" };
 // the band reads sharps: every note is named from this list, so A♭ shows as G♯ and B♭ as A♯
@@ -711,11 +705,11 @@ const QUALITY = {
   add9: "add9", add2: "add2", aug: "aug", dim: "dim",
 };
 
-function keyLabel(k) { return KEY_LABEL[k] || k; }
+function keyLabel(k) { return KEY_LABEL[k] || k.replace("#", "♯"); }
 
 // a section may sit a few semitones above the song's key (an overtone lift)
 function shiftKey(key, semitones) {
-  return KEY_ORDER[(KEY_PC[key] + (semitones || 0) + 12) % 12];
+  return KEY_ORDER[(NOTE_PC[key] + (semitones || 0) + 12) % 12];
 }
 
 // an accidental moves the scale note a semitone; the result is always spelled with a sharp
@@ -767,7 +761,6 @@ SONGS.forEach((song, i) => {
   const dli = document.createElement("li");
   const da = document.createElement("a");
   da.href = "#song-" + (i + 1);
-  da.setAttribute("aria-label", "Song " + (i + 1) + ": " + song.title);
   const dn = document.createElement("span");
   dn.className = "n";
   dn.textContent = String(i + 1);
@@ -859,19 +852,19 @@ function setCurrent(id) {
 }
 if ("IntersectionObserver" in window) {
   const seen = new Map();
+  const songEls = Array.from(main.querySelectorAll(".song"));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-    const first = Array.from(main.querySelectorAll(".song")).find((el) => seen.get(el.id));
+    const first = songEls.find((el) => seen.get(el.id));
     if (first) setCurrent(first.id);
   }, { rootMargin: "-45% 0px -45% 0px" });
-  main.querySelectorAll(".song").forEach((el) => io.observe(el));
+  songEls.forEach((el) => io.observe(el));
 }
 setCurrent("song-1");
 
-// A dock tap scrolls so the song's title sits just under the header bar. The scroll is done
-// here rather than left to the #anchor jump, which can land with the title above the screen
-// on iPad Safari; a second pass corrects for the toolbar resizing while the page moves.
-// Where a song jump lands. The chords come first: when the whole song does not fit between the
+// Song jumps are scripted rather than left to the #anchor jump, which can land with the title
+// above the screen on iPad Safari; a second pass corrects for the toolbar resizing while the
+// page moves. Where a jump lands: the chords come first: when the whole song does not fit between the
 // header and the dock, scroll on until its last line clears the dock, letting the title slide
 // under the header, but never past the top of the first section.
 function titleTop(song) {
@@ -951,6 +944,7 @@ function render() {
   const letters = mode === "key";
   blocks.forEach((b) => {
     b.pre.textContent = "";
+    // shiftKey also turns a key written with a sharp (key: "C#") into the name the tables use
     const key = letters ? shiftKey(SONGS[b.song].key, b.shift) : null;
     // a section that only repeats an earlier one in another key reads the same in numbers
     b.sec.hidden = b.same && !letters;
