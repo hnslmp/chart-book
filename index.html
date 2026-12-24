@@ -367,8 +367,16 @@
     letter-spacing: -.01em;
     color: var(--ink);
   }
-  .p16-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 560px; }
-  .p16 table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+  .p16-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .p16 table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+  /* wider screens: bigger text, and each site's 16 channels in two runs of 8 so the table stays short */
+  @media (min-width: 700px) {
+    .p16-grid { gap: 40px; }
+    .p16 table { font-size: 16px; }
+    .p16 tbody { display: grid; grid-template-rows: repeat(8, auto); grid-auto-flow: column; column-gap: 28px; }
+    .p16 tr { display: flex; }
+    .p16 td { flex: 1; }
+  }
   .p16 caption {
     text-align: left;
     padding-bottom: 6px;
@@ -387,7 +395,7 @@
     font-weight: 700;
   }
   .p16 th, .p16 td { padding: 2px 0; border-bottom: 1px solid var(--rule-2); text-align: left; white-space: nowrap; }
-  .p16 th { width: 2.4em; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .p16 th { width: 2.4em; flex: none; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .p16 td { color: var(--ink-2); }
   .p16 td.na { color: var(--muted); }
   .p16-note { margin: 10px 0 0; font-size: 10px; color: var(--muted); }
@@ -861,10 +869,19 @@ setCurrent("song-1");
 // A dock tap scrolls so the song's title sits just under the header bar. The scroll is done
 // here rather than left to the #anchor jump, which can land with the title above the screen
 // on iPad Safari; a second pass corrects for the toolbar resizing while the page moves.
+// Where a song jump lands. The chords come first: when the whole song does not fit between the
+// header and the dock, scroll on until its last line clears the dock, letting the title slide
+// under the header, but never past the top of the first section.
 function titleTop(song) {
   const head = song.querySelector(".head");
+  const sheet = song.querySelector(".sheet");
   const bar = document.querySelector(".bar").getBoundingClientRect();
-  return Math.max(0, Math.round(window.scrollY + head.getBoundingClientRect().top - bar.bottom - 18));
+  const dock = document.querySelector(".dock").getBoundingClientRect();
+  const y = window.scrollY;
+  const titleAt = y + head.getBoundingClientRect().top - bar.bottom - 18;
+  const sheetAt = y + sheet.getBoundingClientRect().top - bar.bottom - 12;
+  const endAt = y + sheet.getBoundingClientRect().bottom - dock.top + 12;
+  return Math.max(0, Math.round(Math.min(sheetAt, Math.max(titleAt, endAt))));
 }
 function goToSong(id) {
   const song = document.getElementById(id);
@@ -884,13 +901,21 @@ navLinks.forEach((l) => l.addEventListener("click", (e) => {
   goToSong(l.getAttribute("href").slice(1));
 }));
 
-// number keys jump to that song, for a keyboard or pedal paired with the iPad; 0 flips Numbers/Key
+// number keys jump to that song, for a keyboard or pedal paired with the iPad; 0 flips Numbers/Key; i goes to the P16 table
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if (/^(?:Digit|Numpad)0$/.test(e.code) || e.key === "0") {
     e.preventDefault();
     setMode(mode === "key" ? "numbers" : "key");
+    return;
+  }
+  // i jumps to the P16 channel table at the end
+  if (e.code === "KeyI" || e.key === "i" || e.key === "I") {
+    e.preventDefault();
+    const t = document.querySelector(".p16");
+    const bar = document.querySelector(".bar").getBoundingClientRect();
+    window.scrollTo({ top: Math.round(window.scrollY + t.getBoundingClientRect().top - bar.bottom + 16), behavior: "smooth" });
     return;
   }
   // e.code covers the number row and the keypad whatever the layout or Shift state
