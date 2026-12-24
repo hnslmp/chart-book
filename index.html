@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Song List — Sunday 20 Dec</title>
+<title>Song List — Sunday 27 Dec</title>
 <!-- Safari's Favourites tile wants a real PNG; the SVG keeps tabs crisp at any size -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230D0E10'/><rect x='12' y='24' width='76' height='52' fill='%23F6F6F4'/><g fill='%230D0E10'><rect x='27.2' y='24' width='1.6' height='52'/><rect x='42.4' y='24' width='1.6' height='52'/><rect x='57.6' y='24' width='1.6' height='52'/><rect x='72.8' y='24' width='1.6' height='52'/><rect x='21.7' y='24' width='11' height='31.2'/><rect x='36.9' y='24' width='11' height='31.2'/><rect x='67.3' y='24' width='11' height='31.2'/></g></svg>" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -403,7 +403,7 @@
 </head>
 <body>
 <header class="bar">
-  <h1 class="brand">Song List<span>Sunday 20 Dec</span></h1>
+  <h1 class="brand">Song List<span>Sunday 27 Dec</span></h1>
 </header>
 
 <div class="wrap">
@@ -472,300 +472,182 @@
 // the numbers view shows one copy, the key view shows each in its own key
 const SONGS = [
   {
-    title: "Allah Sumber Kuatku",
-    artist: "Eugene Greco", key: "A",
+    title: "Masuk HadiratNya",
+    artist: "GMS Live", key: "F",
     sections: [
-      { name: "Verse", lines: [
-        "1          4/1           1   4/1",
-        "Hanya Kau milikku di surga",
-        "1          4/1",
-        "Tiada yang kuingini di bumi",
-        "      5m  1⁷",
-        "Hanya Kau",
-        "4maj⁷          3m  6m  2m 5   1",
-        "Tak ku andalkan        kekuatanku",
-        "4maj⁷            3m  6m  2m         5",
-        "Namun yang pasti     Kau tetap s'lamanya",
+      { name: "Verse", note: "×2 · Verse 2 has the same chords", lines: [
+        "| 1 | 1  ♭7  4  1 |",
+        "Masuk hadiratNya … bersyukur",
+        "| 1  3 |",
+        "Masuk gerbangNya … pujian",
+        "| 6m  3m |",
+        "Bermazmurlah …",
+        "| 6m  3m |",
+        "Nyanyikan nyanyian baru",
+        "| 4  2m  5 |",
+        "Bersukacita sekarang …",
       ]},
-      { name: "Chorus", note: "×2", lines: [
-        "      4      3m 6m",
-        "Allah sumber kuatku",
-        "      2m  5  1",
-        "Allah sumber kuatku",
-        "      4      3m     6m        2m           3m 5",
-        "Allah sumber kuatku dan bagianku s'lama -  nya",
-      ]},
-      { name: "Chorus", note: "the last time round, up a semitone", shift: 1, same: true, lines: [
-        "      4      3m 6m",
-        "Allah sumber kuatku",
-        "      2m  5  1",
-        "Allah sumber kuatku",
-        "      4      3m     6m        2m           3m 5",
-        "Allah sumber kuatku dan bagianku s'lama -  nya",
-      ]},
-      { name: "Ending", note: "up a semitone", shift: 1, lines: [
-        "1         4/1       1",
-        "s'lamanya     s'lamanya",
+      { name: "Chorus", lines: [
+        "| 2m  5  3m  6m |",
+        "Saat hati bersyukur …",
+        "| 2m  5  1 |",
+        "Hadirat Allah nyata …",
+        "| 2m  5 |",
+        "Saat kami menyembah",
+        "| 3m  6m |",
+        "Dan tanganpun terangkat",
+        "| 2m  5⁷  1 |",
+        "Tuhan hadir dalam pujian …",
       ]},
     ]
   },
   {
-    title: "Kesukaan Yang Ceria",
-    artist: "GMS Live", key: "E",
+    title: "The Joy",
+    artist: "The Belonging Co", key: "C",
     sections: [
-      { name: "Intro", note: "chords to come", lines: [
+      { name: "Intro", note: "the recording is in C#: capo 1 to play along", lines: [
+        "| 1 | 2m | 4 | 4 |  ×2",
       ]},
-      { name: "Verse", note: "×2 before each Reff", lines: [
-        "1     5/7",
-        "Kesukaan yang ceria",
-        "6m⁷    5sus4",
-        "Hanya ada pada-Mu",
-        "5m⁷     4",
-        "Khalik alam yang setia",
-        "      2m 5",
-        "Pohon suka yang teguh",
+      { name: "Verse", note: "Verse 2 the same", lines: [
+        "| 1 | 6m  4  1 |",
+        "This is the day …",
+        "| 1 | 6m  4  1 |",
+        "This is where I believe …",
       ]},
-      { name: "Reff", note: "lines 3–4 as the Verse's", lines: [
-        "5",
-        "T'rang-Mu menembuskan hati",
-        "5           2⁷",
-        "Melenyapkan awan g'lap",
-        "5m⁷       4",
-        "Yang mencari mendapati",
-        "      2m 5",
-        "Dalam Dikau t'rang tetap",
-      ]},
-      { name: "Tag", note: "after the Reff · two times, one line each", lines: [
-        "1       6/4  5",
-        "Yang mencari mendapati",
-        "1     6/4   5",
-        "Dalam Dikau t'rang tetap",
-      ]},
-      { name: "Verse — up a tone", note: "after the interlude · up a tone · then the Reff, also up a tone", shift: 2, lines: [
-        "1        1",
-        "Kesukaan yang ceria",
-        "1         5",
-        "Hanya ada pada-Mu",
-        "1           3",
-        "Khalik alam yang setia",
-        "4          5",
-        "Pohon suka yang teguh",
-      ]},
-    ]
-  },
-  {
-    title: "Ha.. Hallelujah",
-    artist: "GMS Live", key: "G",
-    sections: [
-      { name: "Verse", note: "simple version, the bass chords only · 1 4 5 1 6 2 4 5 all the way · Intro, Instrumentals, Lift, Ending and Outro as in the internet version below", lines: [
-        "1      4    5               1",
-        "Hallelujah, let the praises ring",
-        "       6m      2",
-        "To the King of kings",
-        "       4      5",
-        "To the Lord of everything",
-        "1       4          5           1",
-        "Let the heavens and the earth proclaim",
-        "6m     2    4               5",
-        "Hallelujah, blessed be Your Name",
+      { name: "Pre-Chorus", lines: [
+        "| 4 | 5  1 |",
+        "You are faithful …",
+        "| 4 | 5 |",
+        "When I'm standing …",
       ]},
       { name: "Chorus", lines: [
-        "1        4       5           1",
-        "Ha.. Hallelujah, we lift You high",
-        "         6m         2         4    5",
-        "With our hearts and voices we glorify",
-        "1        4       5               1",
-        "Ha.. Hallelujah, let the earth resound",
-        "         6m            2",
-        "With the sound of Your grace",
-        "         4    5    1",
-        "with the love that abounds",
-      ]},
-      { name: "Verse — up a tone", note: "after the Lift, in A", shift: 2, same: true, lines: [
-        "1      4    5               1",
-        "Hallelujah, let the praises ring",
-        "       6m      2",
-        "To the King of kings",
-        "       4      5",
-        "To the Lord of everything",
-        "1       4          5           1",
-        "Let the heavens and the earth proclaim",
-        "6m     2    4               5",
-        "Hallelujah, blessed be Your Name",
-      ]},
-      { name: "Chorus — up a tone", note: "in A", shift: 2, same: true, lines: [
-        "1        4       5           1",
-        "Ha.. Hallelujah, we lift You high",
-        "         6m         2         4    5",
-        "With our hearts and voices we glorify",
-        "1        4       5               1",
-        "Ha.. Hallelujah, let the earth resound",
-        "         6m            2",
-        "With the sound of Your grace",
-        "         4    5    1",
-        "with the love that abounds",
-      ]},
-      { name: "Intro", divider: "Internet version", lines: [
-        "| 1  4  5  4 |  ×4",
-      ]},
-      { name: "Verse", lines: [
-        "1      4    5               1",
-        "Hallelujah, let the praises ring",
-        "       6m⁷     2/#4",
-        "To the King of kings",
-        "       4       5",
-        "To the Lord of everything",
-        "1       4       5            6m⁷",
-        "Let the heavens and the earth proclaim",
-        "     4      5              1",
-        "Hallelujah, blessed be Your Name",
-      ]},
-      { name: "Instrumental", note: "after the 1st Verse · the next Verse comes in on the •", lines: [
-        "| 4  5  4  1 | 4  5  4  • |",
-      ]},
-      { name: "Instrumental 2", note: "after the 1st Chorus, as the Intro", lines: [
-        "| 1  4  5  4 |  ×2",
-      ]},
-      { name: "Chorus", lines: [
-        "1        4       5           1",
-        "Ha.. Hallelujah, we lift You high",
-        "5/7      6m⁷        2/#4      4    5",
-        "With our hearts and voices we glorify",
-        "1        4       5             1",
-        "Ha.. Hallelujah, let the earth resound",
-        "5/7      6m⁷           2/#4",
-        "With the sound of Your grace",
-        "         4    4/5  1",
-        "with the love that abounds",
-      ]},
-      { name: "Interlude", note: "after the 2nd Chorus · 4 bars of 1, then the solo comes in on the 3rd time round", lines: [
-        "| 1  •  •  • | 1  •  •  • |",
-        "| 1  4  5  4 |  ×4",
-      ]},
-      { name: "Lift", note: "up a tone — everything after is in A", shift: 2, lines: [
-        "| 1  4  5  4 |  ×2",
-      ]},
-      { name: "Verse — up a tone", note: "as the Verse — only the last line differs", shift: 2, lines: [
-        "     4      5              1    4/5",
-        "Hallelujah, blessed be Your Name",
-      ]},
-      { name: "Chorus — up a tone", note: "as the Chorus — only these lines differ", shift: 2, lines: [
-        "6m                  2/#4      4    5",
-        "With our hearts and voices we glorify",
-        "6m                     2/#4",
-        "With the sound of Your grace",
-        "         4    5    1",
-        "with the love that abounds",
-      ]},
-      { name: "Ending", note: "up a tone · ×2", shift: 2, lines: [
-        "4        2m   5    1",
-        "With the love that abounds",
-      ]},
-      { name: "Outro", note: "up a tone", shift: 2, lines: [
-        "| 4  5  4  1 | 4  5  •  1 |",
-      ]},
-    ]
-  },
-  {
-    title: "BersamaMu Bapa",
-    artist: "True Worshippers", key: "C",
-    sections: [
-      { name: "Verse", note: "×2", lines: [
-        "1          3m",
-        "Engkau ada bersamaku",
-        "4",
-        "Di tiap musim hidupku",
-        "2m                 5       1   5",
-        "Tak pernah Kau biarkan kusendiri",
-      ]},
-      { name: "Chorus", lines: [
-        "1          3m   4",
-        "Bersama-Mu Bapa kulewati semua",
-        "2m          5         1      5",
-        "Perkenanan-Mu yang teguhkan hatiku",
-        "       1          3m             4",
-        "Engkau yang bertindak memb'ri pertolongan",
-        "         2m         5        1",
-        "Anugrah-Mu besar melimpah bagiku",
-      ]},
-      { name: "Tag", note: "×4 after the 2nd Chorus, one bar each · then back into the Chorus at “Engkau yang bertindak” · the ♭7 can take a maj⁷", lines: [
-        "| 1  ♭6⁷  4maj⁷  ♭7 |",
-      ]},
-      { name: "Ending", note: "the last line three times", lines: [
-        "2m               5        1      6m",
-        "Anugrah-Mu besar melimpah bagiku",
-        "2m               5        6m  5  4  3m",
-        "Anugrah-Mu besar melimpah bagiku",
-        "2m               5sus4    1      3m  1  3m",
-        "Anugrah-Mu besar melimpah bagiku",
-      ]},
-      { name: "Overtune to D", alert: true, note: "up a tone, then open worship on these four", shift: 2, lines: [
-        "| 4  3m  2m  5 |",
-      ]},
-    ]
-  },
-  {
-    title: "Yes I Love You / Jesus I Love You",
-    artist: "GMS Live", key: "D",
-    sections: [
-      { name: "Intro", note: "Yes I Love You", lines: [
-        "1  4  6m  4  ×2",
-      ]},
-      { name: "Chorus", lines: [
-        "1                1/3",
-        "God, I love You, yes, I love You",
-        "4                5",
-        "Yes, I love You more and more",
-        "1                     1/3",
-        "You have cleansed me, You have called me",
-        "4                 5",
-        "Now I'm Yours and You are mine",
-      ]},
-      { name: "Ending", lines: [
-        "2m       3m      4          5",
-        "So I'll live to please Your heart",
+        "| 1  2m  4 |  ×2",
+        "The joy of the Lord …",
+        "| 6m  5  1/3  2m |",
+        "O my soul …",
+        "| 1  2m |",
+        "The joy of the Lord is my strength",
       ]},
       { name: "Interlude", lines: [
-        "6m  4  1  5/7",
+        "| 1 | 2m | 4 | 4 |",
       ]},
-      { name: "Chorus 2", note: "same words, then Ending and Interlude", lines: [
-        "6m  4  1  5/7  ×2",
+      { name: "Bridge", note: "×2", lines: [
+        "| 5  4  1 | 5  4  1 |",
+        "Let it rise up … overflowing",
+        "| 5  4  1  1/3 | 5  4  1 |",
+        "Let it pour out … overflowing",
       ]},
-      { name: "Intro", note: "Jesus I Love You", lines: [
-        "1  4",
-        "1  4  5⁷",
+      { name: "Tag", lines: [
+        "| 1 | 2m | 4 |",
+        "I've got the joy …",
       ]},
-      { name: "Verse", lines: [
-        "1                5                 4",
-        " Thanks for Your stubborn love for me",
-        "1               5⁷           6m",
-        " Just grace and mercy that I see",
-        "        2m            1",
-        "From my heart comes a simple song",
-        "       4           5",
-        "With desire I will sing",
+      { name: "Ending", lines: [
+        "| 6m  5  1/3  2m |  ×3",
+        "O my soul …",
+        "| 1  2m  1 |",
+        "The joy of the Lord is my strength",
+      ]},
+    ]
+  },
+  {
+    title: "Sukacitaku",
+    artist: "LOJ Worship", key: "G",
+    sections: [
+      { name: "Intro", note: "drums only to start · the Instrumental is the second line", lines: [
+        "| 1 | 1 | ♭7 | ♭7 |",
+        "| 1 | 5/7 | ♭7 | 4 |",
+      ]},
+      { name: "Verse", note: "×2 · the 2nd time ends on 4m, into the Transition", lines: [
+        "| 1  6m | 2m  5 |",
+        "Pujian syukurku …",
+        "| 1  6m | 2m  5 |",
+        "Hidup bersamaMu …",
+      ]},
+      { name: "Transition", lines: [
+        "| 4m/♭6  1  5/7 |",
+      ]},
+      { name: "Pre-Chorus", lines: [
+        "| 4  1 | 4  6m  5 |",
+        "KasihMu yang terbesar …",
+        "| 4  1 | 2m  5 |",
+        "JanjiMu yang sempurna …",
       ]},
       { name: "Chorus", lines: [
-        "1             5⁷",
-        " Jesus I love You,",
-        "6m            5m⁷   1",
-        " Jesus I love You",
-        "4",
-        " Though the season may change",
-        "3m",
-        " Still Your love will remain",
-        "2m            5",
-        " Jesus I love You.",
-        "1             5⁷",
-        " Jesus I love You,",
-        "6m            5m⁷   1",
-        " Jesus I love You",
-        "4                   1",
-        " Hear the cry of my heart",
-        "       6m        2m",
-        " Know every word is true",
-        "    5      1",
-        " Jesus I love You",
+        "| 4  5  3m  6m |",
+        "Bersuka dalamMu …",
+        "| 2m  5  5m  1 |",
+        "Aman di dalamMu …",
+        "| 4  5  3m  6m |",
+        "Menari bagiMu …",
+        "| 2m  5  1 |",
+        "Mulialah namaMu oh Yesusku",
+      ]},
+      { name: "Last Chorus", note: "ends with two Mulialah lines", lines: [
+        "| 2m  3m  4  6m  5 |",
+        "Mulialah namaMu, Kaulah sukacitaku",
+        "| 2m  5  1 |",
+        "Mulialah namaMu Yesusku",
+      ]},
+      { name: "Outro", lines: [
+        "| 1 | 2 | 1 | 2 |",
+        "Yesusku … sukacitaku",
+      ]},
+    ]
+  },
+  {
+    title: "Rindu S'lalu",
+    artist: "Franky Sihombing", key: "E",
+    sections: [
+      { name: "Intro", note: "as the last line of the Reff", lines: [
+        "| 2m  5 | 1⁹  4 |",
+      ]},
+      { name: "Verse", note: "×2", lines: [
+        "| 1⁹  4 |",
+        "Rindu s'lalu …",
+        "| 1⁹  4  3m  6m |",
+        "Tinggal di dalam …",
+        "| ♭7  5 |",
+        "S'bab ku sukai …",
+      ]},
+      { name: "Reff", note: "then Verse 2 and the Reff again · end on 1", lines: [
+        "| 4  3m |",
+        "Kunikmati keindahan",
+        "| 6m  2m  5  1 |",
+        "dan keagunganMu …",
+        "| 4  3m  6m |",
+        "Kunikmati kemuliaanMu",
+        "| 2m  5  1⁹  4 |",
+        "MenyembahMu …",
+      ]},
+    ]
+  },
+  {
+    title: "I Need You More",
+    artist: "GMS Live", key: "D",
+    sections: [
+      { name: "Intro", lines: [
+        "| 1/3  4 | 1/3  4 |  ×2",
+      ]},
+      { name: "Chorus", note: "×2", lines: [
+        "| 1  2m⁷ | 5  4  1 |",
+        "I need You more …",
+        "| 6m  4  1/3  2m | 1  5  1 |",
+        "I need You more … I need You, Lord",
+      ]},
+      { name: "Verse", lines: [
+        "| 4  5  6m | 4  2m⁷/1  1 |",
+        "More than the air …",
+        "| 4  5  6m | 2m⁷  1/3  5sus4  5 |",
+        "And Lord, as time …",
+      ]},
+      { name: "Bridge", note: "×4 · the last time ends on 5", lines: [
+        "| 4  1/3 | 2m⁷ | 5  1/3  4 |",
+        "We give You the highest praise …",
+        "| 4 | 1/3 | 2m⁷ | 5 |",
+        "More than the air … I need You more",
+      ]},
+      { name: "Outro", note: "after the last Chorus", lines: [
+        "| 4  1/3  2m⁷  5 | 1 |",
       ]},
     ]
   },
