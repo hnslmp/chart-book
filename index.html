@@ -372,7 +372,9 @@
   /* wider screens: bigger text, and each site's 16 channels in two runs of 8 so the table stays short */
   @media (min-width: 700px) {
     .p16-grid { gap: 40px; }
-    .p16 table { font-size: 16px; }
+    /* scales with the screen width so the longest name ("Sequencer (mono)") still fits its column */
+    .p16 table { font-size: clamp(14px, 1.7vw, 20px); }
+    .p16 tbody th, .p16 tbody td { padding: .5em 0; }
     .p16 tbody { display: grid; grid-template-rows: repeat(8, auto); grid-auto-flow: column; column-gap: 28px; }
     .p16 tr { display: flex; }
     .p16 td { flex: 1; }
@@ -913,9 +915,9 @@ document.addEventListener("keydown", (e) => {
   // i jumps to the P16 channel table at the end
   if (e.code === "KeyI" || e.key === "i" || e.key === "I") {
     e.preventDefault();
-    const t = document.querySelector(".p16");
+    const t = document.querySelector(".p16 h2");
     const bar = document.querySelector(".bar").getBoundingClientRect();
-    window.scrollTo({ top: Math.round(window.scrollY + t.getBoundingClientRect().top - bar.bottom + 16), behavior: "smooth" });
+    window.scrollTo({ top: Math.round(window.scrollY + t.getBoundingClientRect().top - bar.bottom - 12), behavior: "smooth" });
     return;
   }
   // e.code covers the number row and the keypad whatever the layout or Shift state
@@ -931,7 +933,13 @@ function setScrollOffset() {
   main.querySelectorAll(".song").forEach((el) => { el.style.scrollMarginTop = h + "px"; });
 }
 setScrollOffset();
-window.addEventListener("resize", function () { setScrollOffset(); fitBlocks(); });
+// a resize fires many times a second while the window is dragged; measure once per frame
+let resizeQueued = false;
+window.addEventListener("resize", function () {
+  if (resizeQueued) return;
+  resizeQueued = true;
+  requestAnimationFrame(function () { resizeQueued = false; setScrollOffset(); fitBlocks(); });
+});
 // the mono face can land after first paint and change every measurement
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBlocks);
 
